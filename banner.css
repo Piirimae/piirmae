@@ -1,0 +1,259 @@
+:root {
+  --rail-h: 3.1rem;
+}
+
+body.page-esileht,
+body.page-esileht.centered {
+  display: block !important;
+  height: auto !important;
+  min-height: 100vh;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: clip !important;
+  transform: none !important;
+  filter: none !important;
+  perspective: none !important;
+}
+
+.menyy-blankett.suurendatud {
+  top: calc(var(--rail-h) + env(safe-area-inset-top, 0px) + 8px) !important;
+}
+
+.sky-rail button,
+.mini-panel button {
+  margin-top: 0 !important;
+}
+
+.sky-rail {
+  position: fixed !important;
+  top: env(safe-area-inset-top, 0px) !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: auto !important;
+  height: var(--rail-h);
+  z-index: 3200;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  background: transparent;
+  border-bottom: none;
+  box-shadow: none;
+  pointer-events: auto;
+  touch-action: manipulation;
+  font-family: 'Georgia', serif;
+}
+
+
+.sky-track {
+  display: inline-flex;
+  align-items: center;
+  gap: 3rem;
+  white-space: nowrap;
+  pointer-events: auto;
+  will-change: transform;
+}
+
+/* Vahelduseks muuda HTML-is data-motion="marquee" -> "bounce" */
+.sky-rail[data-motion="marquee"] .sky-track {
+  animation: rail-marquee 18s linear infinite;
+}
+
+.sky-rail[data-motion="bounce"] .sky-track {
+  animation: rail-bounce 14s ease-in-out infinite alternate;
+}
+
+/* Peatumine PEAB olema pärast animation-reegleid */
+.sky-rail:hover .sky-track,
+.sky-rail:focus-within .sky-track,
+.sky-track:hover,
+.sky-track:active,
+.sky-rail.is-hover-paused .sky-track,
+.sky-rail.is-paused .sky-track {
+  animation-play-state: paused !important;
+}
+
+@keyframes rail-marquee {
+  from { transform: translateX(100vw); }
+  to { transform: translateX(-100%); }
+}
+
+@keyframes rail-bounce {
+  from { transform: translateX(0.75rem); }
+  to { transform: translateX(max(0.75rem, calc(100vw - 100% - 0.75rem))); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sky-track {
+    animation: none !important;
+    transform: translateX(0.75rem);
+  }
+}
+
+.sky-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0;
+  border: 0;
+  background: transparent !important;
+  box-shadow: none !important;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  appearance: none;
+  color: #ffffff;
+  text-shadow:
+    -1px -1px 0 rgba(20, 16, 12, 0.92),
+     1px -1px 0 rgba(20, 16, 12, 0.92),
+    -1px  1px 0 rgba(20, 16, 12, 0.92),
+     1px  1px 0 rgba(20, 16, 12, 0.92),
+     0    2px 6px rgba(0, 0, 0, 0.85);
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.sky-item:hover,
+.sky-item:focus,
+.sky-item:focus-visible,
+.sky-item:active {
+  background: transparent !important;
+  box-shadow: none !important;
+  outline: none;
+}
+
+.icon-box {
+  width: 2rem;
+  height: 2rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.icon-box.has-frame {
+  border: 1px solid #c5a880;
+  background: #fff;
+  padding: 2px;
+}
+
+.icon-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.mini-panel {
+  position: fixed !important;
+  top: calc(var(--rail-h) + env(safe-area-inset-top, 0px) + 0.5rem) !important;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(90vw, 19rem);
+  padding: 0.85rem 0.9rem;
+  z-index: 3300;
+  border: 2px solid #c5a880;
+  border-radius: 10px;
+  background: rgba(253, 251, 247, 0.98);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+  color: #2c3e50;
+  font-family: 'Georgia', serif;
+  font-size: 0.85rem;
+  line-height: 1.35;
+  text-align: left;
+}
+
+.mini-panel[hidden] { display: none; }
+.mini-panel h3 { margin: 0 1.6rem 0.4rem 0; font-size: 0.96rem; }
+.mini-panel p { margin: 0 0 0.4rem; }
+
+.panel-close {
+  position: absolute;
+  top: 0.35rem;
+  right: 0.5rem;
+  border: 0;
+  background: transparent;
+  color: #2c3e50;
+  font-size: 1.35rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.panel-links {
+  display: grid;
+  gap: 0.35rem;
+  margin-top: 0.5rem;
+}
+
+.panel-links a,
+.panel-links button,
+.route-row a {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.45rem 0.6rem;
+  border: 0;
+  border-radius: 6px;
+  background: #efe7d8;
+  color: #2c3e50;
+  font: inherit;
+  font-weight: bold;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.map-box {
+  position: relative;
+  margin-top: 0.5rem;
+  padding: 0.35rem;
+  border: 1px solid #c5a880;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.map-box[hidden] { display: none; }
+
+.map-close {
+  position: absolute;
+  top: 0.45rem;
+  right: 0.45rem;
+  z-index: 2;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(44, 62, 80, 0.88);
+  color: #fff;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.map-box iframe {
+  width: 100%;
+  height: 145px;
+  border: 0;
+  border-radius: 6px;
+  display: block;
+}
+
+.route-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.25rem;
+  margin-top: 0.35rem;
+  font-size: 0.76rem;
+}
+
+.call-confirm {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.35rem;
+}
+
+.call-confirm[hidden],
+#order-step-1[hidden] { display: none; }
+
+.panel-links .btn-green { background: #237a43; color: #fff; }
+.panel-links .btn-red { background: #c62828; color: #fff; }
