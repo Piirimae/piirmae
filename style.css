@@ -628,6 +628,7 @@ button.delete-btn:hover {
         overflow-x: hidden; /* Hoiab ära lehe enda loksumise */
     }
 
+
     /* 2. Teeme päise ja tööriistariba (nupud) kompaktseks reaks */
     .header, .toolbar, .tööriistad-paneel {
         display: flex !important;
